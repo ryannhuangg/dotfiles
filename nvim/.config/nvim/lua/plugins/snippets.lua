@@ -17,15 +17,23 @@ return {
         allow_on_enter = true,
       })
 
+      local function feed(k)
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(k, true, false, true), "n", false)
+      end
+
       vim.keymap.set({"i", "s"}, "<Tab>", function()
         if ls.expand_or_jumpable() then
           ls.expand_or_jump()
+        else
+          feed("<Tab>")
         end
       end, {silent = true})
 
       vim.keymap.set({"i", "s"}, "<S-Tab>", function()
         if ls.jumpable(-1) then
           ls.jump(-1)
+        else
+          feed("<S-Tab>")
         end
       end, {silent = true})
     end,
