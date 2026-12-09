@@ -28,9 +28,8 @@ map("n", "<leader>[", vim.diagnostic.goto_prev, { desc = "go to prev error" })
 map("n", "<leader>]", vim.diagnostic.goto_next, { desc = "go to next error"} )
 --save
 map("n", "<leader>s", ":wa<CR>")
---split
-map("n", "<leader>v", ":vsplit<CR>")
-
+--run last command
+map("n", "<leader>.", "@:")
 map("n", "<leader>sv", "<cmd>vsplit<CR>", { desc = "Split window vertically" })
 map("n", "<leader>sh", "<cmd>split<CR>", { desc = "Split window horizontally" })
 map("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close current split" })
